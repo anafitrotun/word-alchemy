@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Word Alchemy — brew compound words</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="brand">
+      <svg class="flask-icon" viewBox="0 0 40 48" aria-hidden="true">
+        <path d="M16 2h8v14l10 18a6 6 0 0 1-5.4 9H11.4A6 6 0 0 1 6 34L16 16V2z" fill="none" stroke="#f2b544" stroke-width="2.5"/>
+        <path d="M11 30h18l2.4 4.4a3 3 0 0 1-2.7 4.6H11.3a3 3 0 0 1-2.7-4.6L11 30z" fill="#f2b544" opacity="0.85"/>
+        <circle cx="17" cy="26" r="1.6" fill="#f5efe0"/>
+        <circle cx="23" cy="24" r="1.2" fill="#f5efe0"/>
+      </svg>
+      <div>
+        <h1>Word Alchemy</h1>
+        <p class="tagline">Brew compound words from fragments</p>
+      </div>
+    </div>
+    <div class="meters">
+      <div class="meter"><span class="meter-label">Time</span><span class="meter-value" id="meter-time">3:00</span></div>
+      <div class="meter"><span class="meter-label">Score</span><span class="meter-value" id="meter-score">0</span></div>
+      <div class="meter"><span class="meter-label">Streak</span><span class="meter-value" id="meter-streak">—</span></div>
+      <div class="meter"><span class="meter-label">Brewed</span><span class="meter-value" id="meter-brewed">0/24</span></div>
+    </div>
+  </header>
+
+  <main id="table">
+    <section id="cauldron-panel" class="panel" aria-label="Cauldron">
+      <h2 id="recipe-count">Recipe 1 of 24</h2>
+      <p id="recipe-clue" class="clue">A tall flower that turns to face the sun.</p>
+      <div class="slots" aria-label="Selected fragments">
+        <span class="slot" id="slot-a">·</span>
+        <span class="plus">+</span>
+        <span class="slot" id="slot-b">·</span>
+      </div>
+      <p id="feedback" class="feedback info">Pick two fragments to brew the recipe.</p>
+      <div class="flask" aria-label="Brew progress">
+        <div class="flask-liquid" id="flask-liquid"></div>
+        <span class="flask-label" id="flask-label">0 / 24</span>
+      </div>
+      <button type="button" id="hint-button" class="button secondary">Hint <span id="hint-count">3 left</span></button>
+      <button type="button" id="howto-button" class="button ghost">How to play</button>
+    </section>
+
+    <section id="tiles-panel" class="panel" aria-label="Fragment tiles">
+      <h2>Fragment tiles</h2>
+      <div id="tiles" role="group" aria-label="Word fragments"></div>
+    </section>
+
+    <aside id="book-panel" class="panel" aria-label="Brew Book">
+      <h2>Brew Book</h2>
+      <p id="book-count" class="book-count">0 / 24 brewed</p>
+      <div class="progress"><div class="progress-fill" id="book-fill"></div></div>
+      <ul id="book-list"></ul>
+    </aside>
+  </main>
+
+  <footer id="controls-help">
+    Click tiles, or Arrow keys to move · Enter / Space to pick · H hint · R restart · Esc how to play
+  </footer>
+</div>
+
+<div id="title-screen" class="overlay">
+  <div class="card">
+    <h1 class="card-title">Word Alchemy</h1>
+    <p class="card-tagline">Brew compound words from fragments</p>
+    <section class="howto" aria-label="How to play">
+      <h2>How to play</h2>
+      <p><strong>Brew compound words.</strong> The cauldron shows a recipe — a clue for one compound word. Pick two fragment tiles; if they form that word, it brews into your Brew Book. A wrong pair fizzles: −10 points and −2 seconds.</p>
+      <p><strong>Goal:</strong> brew all 24 compounds before the 3:00 clock runs out. A correct brew scores 100 points, and a streak of brews adds up to 100 more. Win with time to spare for a time bonus.</p>
+      <p><strong>The twist:</strong> fragments are shared. SUN can meet FLOWER or SET; FLY can join BUTTER, FIRE or DRAGON; MOON can meet LIGHT, BEAM or HONEY. The clue tells you what to brew — the tiles hide the pair.</p>
+      <p><strong>Controls:</strong> click tiles with the mouse, or use Arrow keys to move and Enter / Space to pick. H = hint (reveals one fragment, −25 points, 3 per game). R = restart. Esc = how to play.</p>
+    </section>
+    <button type="button" id="start-button" class="button primary">Start brewing</button>
+  </div>
+</div>
+
+<div id="howto-screen" class="overlay" hidden>
+  <div class="card">
+    <h2>How to play</h2>
+    <section class="howto" aria-label="How to play">
+      <p><strong>Brew compound words.</strong> The cauldron shows a recipe — a clue for one compound word. Pick two fragment tiles; if they form that word, it brews into your Brew Book. A wrong pair fizzles: −10 points and −2 seconds.</p>
+      <p><strong>Goal:</strong> brew all 24 compounds before the 3:00 clock runs out. A correct brew scores 100 points, and a streak of brews adds up to 100 more. Win with time to spare for a time bonus.</p>
+      <p><strong>The twist:</strong> fragments are shared. SUN can meet FLOWER or SET; FLY can join BUTTER, FIRE or DRAGON; MOON can meet LIGHT, BEAM or HONEY. The clue tells you what to brew — the tiles hide the pair.</p>
+      <p><strong>Controls:</strong> click tiles with the mouse, or use Arrow keys to move and Enter / Space to pick. H = hint (reveals one fragment, −25 points, 3 per game). R = restart. Esc = how to play.</p>
+    </section>
+    <button type="button" id="close-howto-button" class="button primary">Back to the game</button>
+  </div>
+</div>
+
+<div id="end-screen" class="overlay" hidden>
+  <div class="card">
+    <h1 class="card-title" id="end-title">The book is full!</h1>
+    <ul id="end-lines" class="end-lines"></ul>
+    <p id="end-list" class="end-list"></p>
+    <div class="card-buttons">
+      <button type="button" id="play-again-button" class="button primary">Play again</button>
+      <button type="button" id="title-button" class="button secondary">Title screen</button>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
